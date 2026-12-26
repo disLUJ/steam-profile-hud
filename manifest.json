@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Steam Profile HUD – Local Edition",
+  "version": "1.1.0",
+  "description": "Wyświetla SteamID64 oraz statystyki FACEIT CS2 oglądanego profilu.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://open.faceit.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://steamcommunity.com/id/*",
+        "https://steamcommunity.com/profiles/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

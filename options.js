@@ -1,0 +1,4 @@
+const keyInput=document.getElementById("key"),status=document.getElementById("status");
+chrome.storage.local.get("faceitApiKey").then(({faceitApiKey})=>{if(faceitApiKey)keyInput.placeholder="Klucz zapisany (wpisz nowy, aby zastąpić)";});
+document.getElementById("save").addEventListener("click",async()=>{const key=keyInput.value.trim();if(!key){status.textContent="Wklej klucz API.";return;}await chrome.storage.local.set({faceitApiKey:key});keyInput.value="";keyInput.placeholder="Klucz zapisany";status.textContent="Klucz zapisany lokalnie.";});
+document.getElementById("remove").addEventListener("click",async()=>{await chrome.storage.local.remove("faceitApiKey");keyInput.value="";keyInput.placeholder="Wklej swój klucz API";status.textContent="Klucz usunięty.";});

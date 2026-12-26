@@ -1,0 +1,15 @@
+# Local secrets and environment files
+.env
+.env.*
+*.pem
+*.key
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local test and build artifacts
+*.log
+*.tmp
