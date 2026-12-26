@@ -49,7 +49,7 @@
       .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.brand{color:#66c0f4;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.local{color:#8f98a0;font-size:9px}
       .item{display:grid;grid-template-columns:78px minmax(0,1fr) auto;align-items:center;gap:7px;padding:6px 0;border-top:1px solid rgba(255,255,255,.07)}.label{color:#8f98a0;font-size:10px}.value{min-width:0;color:#e5e9ed;font-size:11px;font-family:Consolas,monospace;overflow-wrap:anywhere;user-select:text}
       button{border:1px solid rgba(102,192,244,.32);border-radius:3px;padding:5px 7px;background:rgba(102,192,244,.1);color:#c7d5e0;font-size:10px;cursor:pointer;white-space:nowrap}button:hover{background:rgba(102,192,244,.2);color:#fff}
-      .section{margin-top:9px;padding-top:8px;border-top:1px solid rgba(255,255,255,.12)}.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}.section-title strong{color:#66c0f4;font-size:11px;letter-spacing:.06em}.status{font-size:9px;color:#8f98a0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.stat{padding:7px;background:rgba(255,255,255,.045);border-radius:3px;min-width:0}.stat-label{display:block;color:#8f98a0;font-size:9px;margin-bottom:4px}.stat-value{display:block;color:#e5e9ed;font-size:17px;font-weight:700;overflow-wrap:anywhere}.sub{color:#8f98a0;font-size:9px;margin-top:7px;line-height:1.4}.actions{display:flex;justify-content:space-between;align-items:center;margin-top:7px}.error{color:#e6a23c;font-size:10px;line-height:1.4}.faceit-link{color:#66c0f4;text-decoration:none;font-size:10px}.faceit-link:hover{text-decoration:underline}
+      .section{margin-top:9px;padding-top:8px;border-top:1px solid rgba(255,255,255,.12)}.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}.section-title strong{color:#66c0f4;font-size:11px;letter-spacing:.06em}.status{font-size:9px;color:#8f98a0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.stat{padding:7px;background:rgba(255,255,255,.045);border-radius:3px;min-width:0}.stat-label{display:block;color:#8f98a0;font-size:9px;margin-bottom:4px}.stat-value{display:block;color:#e5e9ed;font-size:17px;font-weight:700;overflow-wrap:anywhere}.level-badge{display:inline-flex;align-items:center;justify-content:center;min-width:25px;padding:3px 9px;border-radius:4px;font-size:16px;font-weight:800;line-height:1.2;letter-spacing:.02em;border:1px solid currentColor}.level-green{color:#22c55e;background:rgba(34,197,94,.13)}.level-orange{color:#f59e0b;background:rgba(245,158,11,.13)}.level-red{color:#ef4444;background:rgba(239,68,68,.13)}.sub{color:#8f98a0;font-size:9px;margin-top:7px;line-height:1.4}.actions{display:flex;justify-content:space-between;align-items:center;margin-top:7px}.error{color:#e6a23c;font-size:10px;line-height:1.4}.faceit-link{color:#66c0f4;text-decoration:none;font-size:10px}.faceit-link:hover{text-decoration:underline}
       </style>
       <section class="panel" aria-label="Steam Profile HUD Local">
         <div class="top"><span class="brand">Steam Profile HUD</span><span class="local">LOCAL EDITION</span></div>
@@ -94,7 +94,24 @@
         ["FACEIT Level",d.level ?? "—"], ["ELO",d.elo ?? "—"], ["Mecze łącznie",d.matches ?? "—"], ["Mecze · 14 dni",d.recentMatches ?? "—"], ["K/D",d.kd ?? "—"], ["Win rate",d.winRate ?? "—"]
       ];
       stats.replaceChildren();
-      for(const [label,value] of cells){ const box=document.createElement("div"); box.className="stat"; const l=document.createElement("span");l.className="stat-label";l.textContent=label;const v=document.createElement("span");v.className="stat-value";v.textContent=String(value);box.append(l,v);stats.append(box); }
+      for(const [label,value] of cells){
+        const box=document.createElement("div"); box.className="stat";
+        const l=document.createElement("span"); l.className="stat-label"; l.textContent=label;
+        const v=document.createElement("span"); v.className="stat-value";
+        if(label==="FACEIT Level"){
+          const level=Number(value);
+          const badge=document.createElement("span");
+          badge.className="level-badge";
+          if(Number.isInteger(level) && level>=1 && level<=5) badge.classList.add("level-green");
+          else if(Number.isInteger(level) && level>=6 && level<=8) badge.classList.add("level-orange");
+          else if(Number.isInteger(level) && level>=9 && level<=10) badge.classList.add("level-red");
+          badge.textContent=String(value);
+          v.appendChild(badge);
+        } else {
+          v.textContent=String(value);
+        }
+        box.append(l,v); stats.append(box);
+      }
       status.textContent=d.nickname || "Znaleziono"; note.textContent="Statystyki FACEIT CS2. Liczba meczów z ostatnich 14 dni liczona na podstawie historii spotkań.";
       if(d.faceitUrl){link.href=d.faceitUrl;link.hidden=false;}
     } catch(e) { if(token!==requestToken)return; status.textContent="Błąd"; note.textContent="Nie można połączyć się z rozszerzeniem. Odśwież stronę Steam."; }

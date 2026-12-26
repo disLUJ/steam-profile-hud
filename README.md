@@ -1,6 +1,12 @@
-# Steam Profile HUD – Local Edition 1.1.0
+# Steam Profile HUD – Local Edition 1.2.0
 
 Lokalne rozszerzenie Chrome/Edge dla profili Steam. Wyświetla SteamID64 właściciela profilu oraz statystyki FACEIT CS2: level, ELO, łączną liczbę meczów (jeśli FACEIT zwraca ją w statystykach lifetime), liczbę meczów z ostatnich 14 dni, K/D i win rate.
+
+## Kolory FACEIT Level
+- Level 1–5: zielony (`#22C55E`).
+- Level 6–8: pomarańczowy (`#F59E0B`).
+- Level 9–10: czerwony (`#EF4444`).
+- Dla braku lub nieprawidłowego poziomu nie jest przypisywany kolor.
 
 ## Konfiguracja FACEIT API
 1. Utwórz osobisty klucz w [FACEIT Developers](https://developers.faceit.com/).
